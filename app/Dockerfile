@@ -16,6 +16,10 @@
   ENV PYTHONDONTWRITEBYTECODE=1 \
       PYTHONUNBUFFERED=1 \
       PATH="/opt/venv/bin:$PATH"
+
+      RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/*
   
   # Создаём системного пользователя без root-прав
   RUN groupadd --system appgroup && \
